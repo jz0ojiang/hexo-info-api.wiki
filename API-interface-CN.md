@@ -88,7 +88,7 @@ Access-Control-Allow-Credentials: true
   }
   ```
 
-- ### < id="getPostCount">获取文章数量</a>
+- ### <a id="getPostCount">获取文章数量</a>
 
   GET /api/getPostCount/ - 获取当前网站的文章数量
 

@@ -24,6 +24,10 @@
 
 - [getTags](#getTags)
 
+- [getLatestPost](#getLatestPost)
+
+- [getLatest5Posts](#getLatest5Posts)
+
 ## Header
 
 ```http
@@ -302,5 +306,92 @@ Access-Control-Allow-Credentials: true
         { "name": "test_tag3", "_id": "cl7ps65yd0004x88db7q32te3" }
       ]
     }
+  }
+  ```
+
+- ### <a id="getLatestPost">getLatestPost</a>
+
+  GET /api/getLatestPost/ - Get the latest published post.
+
+  example:
+
+  ```json
+  {
+    "type": "getLatestPost",
+    "data": {
+      "title": "test_2_9",
+      "date": "2022-08-22T00:55:51.000Z",
+      "description": "",
+      "categories": [],
+      "tags": [],
+      "content": "...html document...",
+      "_path": "posts/c3f5fdb8.html",
+      "_link": "https://example.com/posts/c3f5fdb8.html",
+      "_id": "cl741rujl00087wnd0tzbhlb8"
+    }
+  }
+  ```
+
+- ### <a id="getLatest5Posts">getLatest5Posts</a>
+
+  GET /api/getLatest5Posts/ - Get the latest 5 published posts.
+
+  example:
+
+  ```json
+  {
+    "type": "getLatest5Posts",
+    "data": [
+      {
+        "title": "test_2_9",
+        "date": "2022-08-22T00:55:51.000Z",
+        "description": "",
+        "categories": [],
+        "tags": [],
+        "_path": "posts/c3f5fdb8.html",
+        "_link": "https://example.com/posts/c3f5fdb8.html",
+        "_id": "cl741rujl00087wnd0tzbhlb8"
+      },
+      {
+        "title": "test_2_8",
+        "date": "2022-08-22T00:55:49.000Z",
+        "description": "",
+        "categories": [],
+        "tags": [],
+        "_path": "posts/b4f2cd2e.html",
+        "_link": "https://example.com/posts/b4f2cd2e.html",
+        "_id": "cl741rujj00077wnd443d1lub"
+      },
+      {
+        "title": "test_2_7",
+        "date": "2022-08-22T00:55:48.000Z",
+        "description": "",
+        "categories": [],
+        "tags": [],
+        "_path": "posts/244dd0bf.html",
+        "_link": "https://example.com/posts/244dd0bf.html",
+        "_id": "cl741ruji00067wndfrpke0ye"
+      },
+      {
+        "title": "test_2_6来点中文",
+        "date": "2022-08-22T00:55:46.000Z",
+        "description": "",
+        "categories": [],
+        "tags": [],
+        "_path": "posts/534ae029.html",
+        "_link": "https://example.com/posts/534ae029.html",
+        "_id": "cl741ruji00057wndghfnhfxe"
+      },
+      {
+        "title": "test_2_5",
+        "date": "2022-08-22T00:55:44.000Z",
+        "description": "",
+        "categories": [],
+        "tags": [],
+        "_path": "posts/ca43b193.html",
+        "_link": "https://example.com/posts/ca43b193.html",
+        "_id": "cl741rujh00047wnd2x9o2xye"
+      }
+    ]
   }
   ```

@@ -24,6 +24,10 @@
 
 - [获取标签列表](#getTags)
 
+- [获取最新的文章](#getLatestPost)
+
+- [获取最新的 5 篇文章](#getLatest5Posts)
+
 ## 响应头
 
 ```http
@@ -36,7 +40,7 @@ Access-Control-Allow-Credentials: true
 
 数据将以 UTF-8 编码 json 格式返回
 
-你可以从配置文件设置允许跨域访问的域名（设置为 * 为允许所有域名）
+你可以从配置文件设置允许跨域访问的域名（设置为 \* 为允许所有域名）
 
 ## 接口
 
@@ -69,7 +73,7 @@ Access-Control-Allow-Credentials: true
 
 - ### <a id="getInfo">获取网站信息</a>
 
-  GET /api/getInfo/ - 获取当前网站的信息（数据来源与 _config.yml）
+  GET /api/getInfo/ - 获取当前网站的信息（数据来源与 \_config.yml）
 
   例子:
 
@@ -206,7 +210,7 @@ Access-Control-Allow-Credentials: true
 
 - ### <a id="getPostsByCategoryId">获取分类 ID 下的文章列表</a>
 
-  GET /api/getPostsByCategoryId/:categoryId - 获取当前网站的文章列表（指定分类ID下的文章）
+  GET /api/getPostsByCategoryId/:categoryId - 获取当前网站的文章列表（指定分类 ID 下的文章）
 
   例子: (与 [获取分类下的文章列表](#getPostsByCategory) 返回的数据相同)
 
@@ -243,7 +247,7 @@ Access-Control-Allow-Credentials: true
 
 - ### <a id="getPostsByTagId">获取标签 ID 下的文章列表</a>
 
-  GET /api/getPostsByTagId/:tagId - 获取当前网站的文章列表（指定标签ID下的文章）
+  GET /api/getPostsByTagId/:tagId - 获取当前网站的文章列表（指定标签 ID 下的文章）
 
   例子: (same as [获取标签下的文章列表](#getPostsByTag))
 
@@ -306,5 +310,92 @@ Access-Control-Allow-Credentials: true
         { "name": "test_tag3", "_id": "cl7ps65yd0004x88db7q32te3" }
       ]
     }
+  }
+  ```
+
+- ### <a id="getLatestPost">获取最新的文章</a>
+
+  GET /api/getLatestPost/ - 获取最新的文章.
+
+  例子:
+
+  ```json
+  {
+    "type": "getLatestPost",
+    "data": {
+      "title": "test_2_9",
+      "date": "2022-08-22T00:55:51.000Z",
+      "description": "",
+      "categories": [],
+      "tags": [],
+      "content": "...html document...",
+      "_path": "posts/c3f5fdb8.html",
+      "_link": "https://example.com/posts/c3f5fdb8.html",
+      "_id": "cl741rujl00087wnd0tzbhlb8"
+    }
+  }
+  ```
+
+- ### <a id="getLatest5Posts">获取最新的 5 篇文章</a>
+
+  GET /api/getLatest5Posts/ - 获取最新的 5 篇文章.
+
+  例子:
+
+  ```json
+  {
+    "type": "getLatest5Posts",
+    "data": [
+      {
+        "title": "test_2_9",
+        "date": "2022-08-22T00:55:51.000Z",
+        "description": "",
+        "categories": [],
+        "tags": [],
+        "_path": "posts/c3f5fdb8.html",
+        "_link": "https://example.com/posts/c3f5fdb8.html",
+        "_id": "cl741rujl00087wnd0tzbhlb8"
+      },
+      {
+        "title": "test_2_8",
+        "date": "2022-08-22T00:55:49.000Z",
+        "description": "",
+        "categories": [],
+        "tags": [],
+        "_path": "posts/b4f2cd2e.html",
+        "_link": "https://example.com/posts/b4f2cd2e.html",
+        "_id": "cl741rujj00077wnd443d1lub"
+      },
+      {
+        "title": "test_2_7",
+        "date": "2022-08-22T00:55:48.000Z",
+        "description": "",
+        "categories": [],
+        "tags": [],
+        "_path": "posts/244dd0bf.html",
+        "_link": "https://example.com/posts/244dd0bf.html",
+        "_id": "cl741ruji00067wndfrpke0ye"
+      },
+      {
+        "title": "test_2_6来点中文",
+        "date": "2022-08-22T00:55:46.000Z",
+        "description": "",
+        "categories": [],
+        "tags": [],
+        "_path": "posts/534ae029.html",
+        "_link": "https://example.com/posts/534ae029.html",
+        "_id": "cl741ruji00057wndghfnhfxe"
+      },
+      {
+        "title": "test_2_5",
+        "date": "2022-08-22T00:55:44.000Z",
+        "description": "",
+        "categories": [],
+        "tags": [],
+        "_path": "posts/ca43b193.html",
+        "_link": "https://example.com/posts/ca43b193.html",
+        "_id": "cl741rujh00047wnd2x9o2xye"
+      }
+    ]
   }
   ```
